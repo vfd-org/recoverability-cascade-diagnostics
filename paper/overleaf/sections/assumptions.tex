@@ -1,0 +1,35 @@
+\section{Assumption Audit}
+\label{sec:assumptions}
+
+Before presenting diagnostics, we explicitly state the assumptions underlying our framework.
+
+\subsection{Smoothness Persistence}
+
+\begin{quote}
+\textit{Assumption:} Solutions remain smooth on the time interval of interest.
+\end{quote}
+
+For the viscous Burgers equation, this is guaranteed: viscosity prevents shock formation for any finite $\nu > 0$. For 2D Navier-Stokes, global regularity is known. For shell models, solutions remain bounded under standard parameter choices with sufficient viscosity.
+
+\textbf{Diagnostic implication:} Our metrics assume we can meaningfully compute norms at each time step. We verify this by checking for NaN/Inf values and monitoring maximum norms.
+
+\subsection{Local Implies Global}
+
+\begin{quote}
+\textit{Assumption:} If perturbations remain controlled locally (in time), they remain controlled globally.
+\end{quote}
+
+This assumption is \textit{not} generally valid and represents a key diagnostic target. The recoverability diagnostics specifically probe whether local damping of perturbations (e.g., via dissipation) is sufficient to prevent long-term divergence.
+
+\textbf{Diagnostic implication:} We track both instantaneous divergence and integrated growth factors. A system may show local damping while exhibiting global growth through cascade mechanisms.
+
+\subsection{Cascade Interpretation}
+
+For shell models and 2D NS, we interpret energy transfer between scales as a ``cascade.'' This interpretation relies on:
+\begin{itemize}
+    \item Scale separation (sufficient resolution)
+    \item Statistical stationarity (for time-averaged quantities)
+    \item Flux definitions matching theoretical expectations
+\end{itemize}
+
+\textbf{Diagnostic implication:} We provide multiple cascade proxies and recommend examining consistency across metrics.

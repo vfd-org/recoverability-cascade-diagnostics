@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Recoverability Cascade Diagnostics (RCD)"
+type: software
+authors:
+  - family-names: Smart
+    given-names: Lee
+    affiliation: "Vibrational Field Dynamics Institute"
+contact:
+  - email: contact@vibrationalfielddynamics.org
+repository-code: "https://github.com/vfd-org/recoverability-cascade-diagnostics"
+abstract: >
+  Reproducible diagnostics for recoverability under perturbation in nonlinear PDE models,
+  with cascade/coherence proxies for turbulence shell models. Diagnostic-only: no claims of
+  blow-up or global regularity.
+license: MIT
+keywords:
+  - recoverability
+  - perturbation analysis
+  - turbulence diagnostics
+  - nonlinear PDE
+  - Navier-Stokes
+  - shell model

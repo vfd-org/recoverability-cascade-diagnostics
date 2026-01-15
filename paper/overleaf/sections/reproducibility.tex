@@ -1,0 +1,54 @@
+\section{Reproducibility Protocol}
+\label{sec:reproducibility}
+
+\subsection{Infrastructure}
+
+All experiments use the RCD toolkit with:
+\begin{itemize}
+    \item Deterministic seeding (single seed controls all RNG)
+    \item Configuration files in YAML format
+    \item Automatic archiving of configs, metadata, and results
+\end{itemize}
+
+\subsection{Reproducing Paper Figures}
+
+\begin{verbatim}
+# Install package
+pip install -e .
+
+# Run demos
+python -m rcd demo --config configs/demos/burgers_quick.yaml
+python -m rcd demo --config configs/demos/shell_quick.yaml
+python -m rcd demo --config configs/demos/ns2d_quick.yaml
+
+# Run sweep (for phase map)
+python -m rcd sweep --config configs/demos/sweep_shell.yaml
+
+# Generate figures from latest run
+python -m rcd figures
+\end{verbatim}
+
+\subsection{Run Registry}
+
+Each run creates a folder in \texttt{artifacts/runs/<run\_id>/} containing:
+\begin{itemize}
+    \item \texttt{config\_used.yaml}: Exact configuration
+    \item \texttt{meta.json}: Python version, git commit, timestamps
+    \item \texttt{results.json}: Computed metrics
+    \item \texttt{arrays.npz}: Saved trajectories
+\end{itemize}
+
+\subsection{Environment Specification}
+
+Required packages (see \texttt{pyproject.toml}):
+\begin{itemize}
+    \item numpy $\geq$ 1.24
+    \item scipy $\geq$ 1.10
+    \item matplotlib $\geq$ 3.7
+    \item pydantic $\geq$ 2.0
+    \item pyyaml $\geq$ 6.0
+\end{itemize}
+
+\subsection{Data Availability}
+
+All code is available at [repository URL]. Raw data from paper figures can be regenerated using the provided configuration files.

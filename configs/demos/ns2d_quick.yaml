@@ -1,0 +1,43 @@
+# Quick demo config for 2D Navier-Stokes (vorticity-streamfunction)
+# Tests recoverability in structured flow regime
+
+run:
+  name: ns2d_quick_demo
+  seed: 42
+  out_dir: artifacts
+  tags: [demo, ns2d, vorticity]
+
+model:
+  type: ns2d
+  params:
+    N: 128  # Grid resolution (N x N)
+    L: 2.0  # Domain length in units of pi
+    nu: 0.001  # Viscosity
+    alpha: 0.01  # Linear drag
+    forcing_type: band_limited
+    forcing_amplitude: 1.0
+    forcing_k_min: 4
+    forcing_k_max: 6
+
+time:
+  t0: 0.0
+  t1: 20.0
+  dt: 0.001
+  save_stride: 200  # Save every 200 steps
+
+perturbation:
+  enabled: true
+  t_inject: 10.0  # Mid-run injection
+  kind: spectral_band
+  amplitude: 0.01
+  band: [4, 8]
+  target: relative
+
+metrics:
+  compute: [recoverability, energy, enstrophy]
+  norms: [L2]
+  tolerances:
+    recovery: 0.1
+
+sweep:
+  enabled: false

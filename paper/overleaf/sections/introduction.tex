@@ -1,0 +1,46 @@
+\section{Introduction}
+
+Understanding how solutions to nonlinear PDEs respond to perturbations is fundamental to both theoretical analysis and practical computation. This work introduces a diagnostic toolkit---Recoverability Cascade Diagnostics (RCD)---for systematically auditing perturbation dynamics across different equation types and parameter regimes.
+
+\subsection{The Audited Assumption}
+
+A common implicit assumption in the study of nonlinear dissipative PDEs is that sufficiently small perturbations to smooth solutions remain controlled for all future times. This assumption is often interpreted as a local-to-global principle: if local smoothness and energy bounds persist, then perturbations are expected to decay or remain bounded. The present work audits this assumption operationally.
+
+\textbf{Central question:} Standard continuation arguments in PDE theory often implicitly assume that small perturbations to smooth solutions remain controlled for all future times. \emph{We audit this assumption computationally.} The diagnostics quantify the gap between local control (energy bounds, dissipation estimates) and global behavior (long-time trajectory divergence).
+
+\subsection{Motivation}
+
+Many questions in fluid dynamics and turbulence theory reduce to understanding trajectory stability: given a baseline solution $u(t)$ and a perturbed solution $u^\varepsilon(t)$ starting from nearby initial data, how does the distance $\norm{u(t) - u^\varepsilon(t)}$ evolve?
+
+\textbf{We assume} that this question can be meaningfully probed by computational diagnostics, with the caveat that numerical evidence does not constitute mathematical proof. Our diagnostics expose cases where the implicit recoverability assumption may fail to be certifiable from local bounds alone.
+
+This question connects to:
+\begin{itemize}
+    \item Predictability horizons in turbulent flows
+    \item Sensitivity to initial conditions
+    \item The relationship between cascade dynamics and solution regularity
+    \item Computational reproducibility requirements
+    \item The gap between local control and global behavior in continuation arguments
+\end{itemize}
+
+\subsection{Scope}
+
+The RCD toolkit provides:
+\begin{enumerate}
+    \item \textbf{Solvers} for three model problems:
+    \begin{itemize}
+        \item 1D viscous Burgers equation (shock formation/dissipation)
+        \item Sabra shell model (simplified turbulent cascade)
+        \item 2D incompressible Navier-Stokes (vorticity-streamfunction)
+    \end{itemize}
+
+    \item \textbf{Perturbation protocols}: additive noise, spectral band injection, localized bumps
+
+    \item \textbf{Metrics}: divergence curves, recoverability scores, return times, cascade flux, phase coherence
+
+    \item \textbf{Reproducibility infrastructure}: configuration archiving, deterministic seeding, run registry
+\end{enumerate}
+
+\subsection{Organization}
+
+Section~\ref{sec:assumptions} audits the mathematical assumptions underlying our diagnostics. Section~\ref{sec:recoverability} defines the recoverability framework and metrics. Section~\ref{sec:demos} presents results from the three model problems. Section~\ref{sec:constraint} discusses the constraint gap between local control and global behavior. Section~\ref{sec:reproducibility} details the reproducibility protocol.

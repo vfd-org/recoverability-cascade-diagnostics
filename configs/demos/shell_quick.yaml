@@ -1,0 +1,44 @@
+# Quick demo config for Sabra shell model (STABLE configuration)
+# Tests cascade and coherence dynamics with parameters that ensure
+# numerical stability throughout the integration window.
+#
+# For demonstration of instability behavior, see shell_instability_demo.yaml
+
+run:
+  name: shell_quick_demo
+  seed: 42
+  out_dir: artifacts
+  tags: [demo, shell, sabra, stable]
+
+model:
+  type: shell_sabra
+  params:
+    N: 12  # Fewer shells (less cascade range)
+    k0: 1.0  # Base wavenumber
+    lambda_: 2.0  # Shell spacing ratio
+    nu: 1.0e-3  # Viscosity (high - ensures stability)
+    forcing_amplitude: 0.1  # Weak forcing
+    forcing_shells: [0, 1]
+
+time:
+  t0: 0.0
+  t1: 20.0  # Shorter integration (stable throughout)
+  dt: 0.0001
+  save_stride: 1000  # Save every 1000 steps
+
+perturbation:
+  enabled: true
+  t_inject: 10.0  # Mid-run injection
+  kind: spectral_band
+  amplitude: 0.01
+  band: [2, 6]  # Perturb inertial range
+  target: relative
+
+metrics:
+  compute: [recoverability, energy, flux, coherence]
+  norms: [L2]
+  tolerances:
+    recovery: 0.1
+
+sweep:
+  enabled: false

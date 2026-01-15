@@ -1,0 +1,64 @@
+\section{The Constraint Gap}
+\label{sec:constraint}
+
+\subsection{The Implicit Assumption}
+
+Standard continuation arguments in PDE theory often rely on an implicit assumption:
+
+\begin{quote}
+\textbf{Assumption (Local-to-Global Recoverability):} Small perturbations to smooth solutions remain controlled for all future times under the same forcing and boundary conditions.
+\end{quote}
+
+This assumption is \emph{implicit} in arguments that extend local-in-time existence to global existence. The RCD framework \textbf{audits} this assumption---it does not prove or disprove it.
+
+\subsection{Local Control vs Global Behavior}
+
+A central theme in PDE regularity theory is the gap between local control (bounding norms on short time intervals) and global behavior (solution existence for all time).
+
+Our diagnostics probe this gap computationally:
+
+\begin{itemize}
+    \item \textbf{Local control surrogates}: Energy $E(t)$, dissipation $\nu\|\nabla u\|^2$, enstrophy
+    \item \textbf{Global behavior indicators}: Long-term divergence $D_s(t)$, recoverability score $R_s$
+\end{itemize}
+
+The diagnostic signature ``cascade outruns coherence''---where energy flux $\Pi$ increases while phase coherence $C$ decreases---reveals regimes where local damping may coexist with global sensitivity.
+
+\subsection{Cascade-Coherence Gap}
+
+In turbulent systems, energy cascades across scales. The shell model diagnostics reveal cases where:
+\begin{enumerate}
+    \item $d\Pi/dt > 0$ AND $dC/dt < 0$ simultaneously (cascade accelerates while structure degrades)
+    \item Perturbations in the inertial range grow even when dissipation is active
+    \item Numerical instability (NaN/Inf) occurs at parameter regimes where cascade amplification exceeds numerical resolution---this is \emph{informative}, not erroneous
+\end{enumerate}
+
+\subsection{What the Gap Reveals}
+
+When recoverability diagnostics show $R_s < 1$ (partial recovery), this indicates that \emph{in this simulation}, the perturbation was damped. It does NOT prove asymptotic stability.
+
+When diagnostics show $R_s > 1$ (amplification) or numerical instability, this indicates that \emph{in this simulation}, the perturbation grew. It does NOT prove blow-up or loss of regularity.
+
+The gap between local control and global behavior---the constraint gap---is exposed by these diagnostics but not resolved by them.
+
+\subsection{Limitations}
+
+These diagnostics \textbf{cannot}:
+\begin{itemize}
+    \item Prove blow-up or global regularity
+    \item Replace mathematical analysis
+    \item Extrapolate beyond computed parameter ranges
+    \item Distinguish numerical artifacts from physical phenomena at marginal regimes
+\end{itemize}
+
+They \textbf{can}:
+\begin{itemize}
+    \item Identify parameter regimes where recoverability assumption is not computationally verifiable
+    \item Quantify the gap between local control and global behavior
+    \item Provide reproducible benchmarks for comparison
+    \item Expose where continuation arguments may require additional justification
+\end{itemize}
+
+\subsection{Conclusion}
+
+The results presented here do not constitute evidence of blow-up or loss of regularity. Instead, they expose a certification gap: existing smoothness and energy-based controls do not, by themselves, guarantee recoverability under finite-time perturbations. In cascade-dominated regimes, increased energy flux and coherence loss precede any measurable recovery, indicating that an additional admissibility or recoverability constraint would be required to certify continuation. Absence of certified recoverability does not imply instability in the classical sense; it indicates that the tested controls do not provide a criterion guaranteeing return after perturbation.

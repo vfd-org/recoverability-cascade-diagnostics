@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+% Custom commands
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\Rmin}{R_{\min}}
+
+\title{Recoverability Cascade Diagnostics:\\
+A Diagnostic Toolkit for Perturbation Analysis in Nonlinear PDEs}
+
+\author{
+Lee Smart\\
+\small Vibrational Field Dynamics Institute\\
+\small \texttt{contact@vibrationalfielddynamics.org}\\
+\small X (Twitter): @vfd\_org
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a diagnostic toolkit for analyzing recoverability under perturbation in nonlinear partial differential equations. The framework quantifies how small perturbations evolve over time by measuring divergence, transient amplification, and return behavior, and relates these measures to cascade dynamics and phase coherence.
+
+The toolkit is applied to three standard models: the 1D viscous Burgers equation, the Sabra shell model of turbulence, and the 2D incompressible Navier--Stokes equations. Across all cases, we observe regimes in which solutions remain smooth and energetically bounded, yet perturbation recoverability is not certified within the observation window. In cascade-dominated regimes, transient amplification and coherence loss precede any measurable recovery.
+
+This work does not claim blow-up or resolve questions of global regularity. Instead, it provides reproducible diagnostics that expose a continuation and admissibility gap: existing smoothness and energy-based controls do not, by themselves, certify recoverability under perturbation.
+\end{abstract}
+
+\noindent\textbf{Keywords:} recoverability, perturbation analysis, turbulence diagnostics, nonlinear PDE, Navier--Stokes, shell model
+
+\begin{tcolorbox}[colback=gray!10,colframe=gray!50,title=What This Is / What This Is Not]
+\textbf{This toolkit IS:}
+\begin{itemize}
+    \item A reproducible computational framework for perturbation analysis
+    \item A set of diagnostics for recoverability, cascade, and coherence
+    \item A method for exploring parameter regimes systematically
+    \item An operational audit of implicit assumptions in PDE continuation arguments
+\end{itemize}
+
+\textbf{This toolkit is NOT:}
+\begin{itemize}
+    \item A proof of blow-up or global regularity for any PDE
+    \item A claim about or solution to the Navier--Stokes millennium problem
+    \item A replacement for rigorous mathematical analysis
+    \item A new physical theory or mathematical structure
+\end{itemize}
+\end{tcolorbox}
+
+\tableofcontents
+
+\input{sections/introduction}
+\input{sections/assumptions}
+\input{sections/recoverability}
+\input{sections/demos}
+\input{sections/constraint_gap}
+\input{sections/reproducibility}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

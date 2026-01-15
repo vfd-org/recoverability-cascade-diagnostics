@@ -1,0 +1,72 @@
+\section{Demonstration Problems}
+\label{sec:demos}
+
+\subsection{Demo A: 1D Viscous Burgers}
+
+The viscous Burgers equation:
+\[
+u_t + u u_x = \nu u_{xx}
+\]
+on a periodic domain provides a test case where:
+\begin{itemize}
+    \item Global regularity is guaranteed ($\nu > 0$)
+    \item Nonlinear steepening competes with viscous damping
+    \item Perturbation dynamics depend on the viscosity regime
+\end{itemize}
+
+\textbf{Key diagnostic:} Recoverability curves show how perturbations at different scales are damped or amplified depending on the local gradient structure.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_recoverability_curves.pdf}
+\caption{Recoverability diagnostic showing normalized divergence $D_s(t)/D_s(t_{\mathrm{inj}})$ following perturbation injection. Reported metrics include the recoverability score $R_s$, transient amplification factor $G$, and return time $\tau_{\mathrm{return}}$ for threshold $\alpha=0.1$.}
+\label{fig:recoverability}
+\end{figure}
+
+\subsection{Demo B: Sabra Shell Model}
+
+The Sabra shell model:
+\[
+\frac{du_n}{dt} = i k_n \left( a u_{n+2} \bar{u}_{n+1} + b u_{n+1} \bar{u}_{n-1} - c u_{n-1} u_{n-2} \right) - \nu k_n^2 u_n + f_n
+\]
+models turbulent cascade through discrete ``shells'' in wavenumber space.
+
+\textbf{Key diagnostics:}
+\begin{itemize}
+    \item Energy flux across shells
+    \item Phase coherence between neighboring shells
+    \item Recoverability as function of forcing and viscosity
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_cascade_coherence.pdf}
+\caption{Cascade--coherence diagnostics for the Sabra shell model. Shown are the energy flux proxy $\Pi(t)$, phase coherence proxy $C(t)$, and their phase-space trajectory, illustrating transient amplification and coherence variation during cascade-dominated evolution.}
+\label{fig:cascade_coherence}
+\end{figure}
+
+\subsection{Demo C: 2D Navier-Stokes}
+
+The 2D incompressible Navier-Stokes equations in vorticity form:
+\[
+\omega_t + \mathbf{u} \cdot \nabla \omega = \nu \Delta \omega + f
+\]
+where $\mathbf{u}$ is recovered from the streamfunction.
+
+\textbf{Key diagnostic:} 2D NS provides a contrast case where global regularity is known, allowing us to study recoverability in a regime where solutions are guaranteed smooth.
+
+% Note: 2D NS recoverability follows similar patterns to Burgers; see Figure~\ref{fig:recoverability}.
+
+\subsection{Summary of Observations}
+
+In all simulations performed, no case achieved a finite return time to the prescribed recovery threshold within the observation window. In shell-model simulations, large transient amplification occurred even in numerically stable regimes (growth factors $G > 100$ were observed), and at sufficiently low viscosity the cascade exceeded numerical resolution, triggering cleanly detected instability.
+
+Key observations across all three models:
+\begin{itemize}
+    \item \textbf{No finite return time:} In every simulation, the perturbation divergence $D_s(t)$ decreased toward, but did not reach, the 90\% recovery threshold ($\alpha = 0.1$).
+    \item \textbf{Transient amplification:} Even when solutions remained smooth and bounded, transient growth factors $G > 1$ occurred, indicating that perturbations can amplify before any recovery begins.
+    \item \textbf{Numerical instability is informative:} At very low viscosity in the shell model, numerical instability (NaN/Inf) was detected and logged cleanly. This is treated as an informative outcome---it reveals parameter regimes where cascade amplification exceeds numerical resolution.
+    \item \textbf{Cascade-coherence gap:} In shell-model diagnostics, regimes were observed where energy flux increased while phase coherence decreased simultaneously.
+\end{itemize}
+
+These observations do not constitute proof of any mathematical property. They provide reproducible evidence that recoverability is not certified by smoothness and energy bounds alone within the observation windows studied.

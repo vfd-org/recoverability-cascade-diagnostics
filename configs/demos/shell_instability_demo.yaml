@@ -1,0 +1,56 @@
+# Shell model instability demonstration
+# =============================================================================
+# This configuration is DESIGNED to trigger numerical instability (NaN/Inf).
+#
+# PURPOSE: Demonstrate the solver's clean instability detection and reporting.
+# At very low viscosity (nu ~ 1e-8), the cascade amplification exceeds
+# numerical resolution, causing the integration to terminate early.
+#
+# This is INFORMATIVE behavior, not a bug. It reveals parameter regimes where
+# the forward cascade outruns dissipation control.
+#
+# Expected output:
+# - Integration terminates before t1
+# - numerical_status.stable = false
+# - numerical_status.termination_reason = "numerical_instability"
+# - Partial results are preserved and usable
+# =============================================================================
+
+run:
+  name: shell_instability_demo
+  seed: 42
+  out_dir: artifacts
+  tags: [demo, shell, sabra, instability]
+
+model:
+  type: shell_sabra
+  params:
+    N: 24  # More shells = more cascade amplification
+    k0: 1.0  # Base wavenumber
+    lambda_: 2.0  # Shell spacing ratio
+    nu: 1.0e-8  # Very low viscosity - WILL trigger instability
+    forcing_amplitude: 1.0  # Strong forcing
+    forcing_shells: [0, 1]
+
+time:
+  t0: 0.0
+  t1: 100.0  # Will terminate before this
+  dt: 0.0001
+  save_stride: 1000  # Save every 1000 steps
+
+perturbation:
+  enabled: true
+  t_inject: 5.0  # Early injection
+  kind: spectral_band
+  amplitude: 0.01
+  band: [2, 6]  # Perturb inertial range
+  target: relative
+
+metrics:
+  compute: [recoverability, energy, flux, coherence]
+  norms: [L2]
+  tolerances:
+    recovery: 0.1
+
+sweep:
+  enabled: false

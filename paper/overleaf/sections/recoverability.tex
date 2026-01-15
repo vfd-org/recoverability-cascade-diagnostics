@@ -1,0 +1,59 @@
+\section{Recoverability Framework}
+\label{sec:recoverability}
+
+\subsection{Recoverability Metrics}
+
+Let $u(t)$ denote a reference solution and $u^\varepsilon(t)$ a perturbed solution, identical except for a perturbation introduced at time $t_{\mathrm{inj}}$. We define the divergence between the two solutions as
+\[
+D_s(t) := \| u(t) - u^\varepsilon(t) \|_{H^s},
+\]
+where $H^s$ denotes a Sobolev norm appropriate to the model under consideration.
+
+We define the recoverability score as
+\[
+R_s := \inf_{t \ge t_{\mathrm{inj}}} \frac{D_s(t)}{D_s(t_{\mathrm{inj}})}.
+\]
+Values $R_s < 1$ indicate partial recovery relative to the injected perturbation, while $R_s \ge 1$ indicates no recovery within the observation window.
+
+We additionally define a return time
+\[
+\tau_{\mathrm{return}} := \inf \left\{ t > t_{\mathrm{inj}} \;\middle|\; D_s(t) \le \alpha D_s(t_{\mathrm{inj}}) \right\},
+\]
+for a fixed threshold $\alpha \in (0,1)$. We use $\alpha = 0.1$ as default (90\% recovery). If no such time exists within the observation window, $\tau_{\mathrm{return}} = \infty$.
+
+We also define the growth factor
+\[
+G := \sup_{t \geq t_{\mathrm{inj}}} \frac{D_s(t)}{D_s(t_{\mathrm{inj}})},
+\]
+which captures maximum transient amplification. For dissipative systems without forcing, $G \leq 1$ is expected; $G > 1$ indicates transient or sustained amplification.
+
+These quantities are operational diagnostics: they quantify observed perturbation behavior over finite windows and are not proof criteria.
+
+\subsection{Interpretation}
+
+\textbf{Operational interpretation:}
+\begin{itemize}
+    \item $R_s < 1$: Perturbation partially recovers \emph{in this simulation} (does NOT prove stability)
+    \item $R_s = 1$: Perturbation neither grows nor decays (marginal)
+    \item $R_s > 1$: Perturbation amplifies \emph{in this simulation} (does NOT prove blow-up)
+\end{itemize}
+
+These are \emph{diagnostics}, not proofs. They quantify observed behavior but do not establish mathematical properties of the underlying PDE.
+
+\subsection{Perturbation Protocol}
+
+At time $t_{\mathrm{inj}}$:
+\begin{enumerate}
+    \item Record baseline state $u(t_{\mathrm{inj}})$
+    \item Generate perturbation $\delta u_0$ according to configuration
+    \item Scale to target amplitude (relative or absolute)
+    \item Initialize perturbed trajectory from $u(t_{\mathrm{inj}}) + \delta u_0$
+    \item Continue both trajectories to final time
+\end{enumerate}
+
+Supported perturbation types:
+\begin{itemize}
+    \item \texttt{additive\_noise}: Gaussian random field
+    \item \texttt{spectral\_band}: Perturbation restricted to Fourier band
+    \item \texttt{localized\_bump}: Gaussian bump in physical space
+\end{itemize}

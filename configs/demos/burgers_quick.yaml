@@ -1,0 +1,39 @@
+# Quick demo config for 1D Burgers equation
+# Tests recoverability under perturbation
+
+run:
+  name: burgers_quick_demo
+  seed: 42
+  out_dir: artifacts
+  tags: [demo, burgers, quick]
+
+model:
+  type: burgers1d
+  params:
+    nx: 1024
+    L: 2.0  # Domain length in units of pi
+    nu: 0.01  # Viscosity
+    init_condition: sine_mix
+    dealias: true
+
+time:
+  t0: 0.0
+  t1: 5.0
+  dt: 0.0005
+  save_stride: 100  # Save every 100 steps
+
+perturbation:
+  enabled: true
+  t_inject: 2.0  # Mid-run injection
+  kind: additive_noise
+  amplitude: 0.01
+  target: relative
+
+metrics:
+  compute: [recoverability, energy, dissipation, max_gradient]
+  norms: [L2]
+  tolerances:
+    recovery: 0.1
+
+sweep:
+  enabled: false

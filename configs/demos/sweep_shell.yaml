@@ -1,0 +1,44 @@
+# Sweep config for Sabra shell model
+# Generates phase map of recoverability
+
+run:
+  name: shell_sweep
+  seed: 42
+  out_dir: artifacts
+  tags: [sweep, shell, sabra, phase_map]
+
+model:
+  type: shell_sabra
+  params:
+    N: 24
+    k0: 1.0
+    lambda_: 2.0
+    nu: 1.0e-7  # Will be overridden by sweep
+    forcing_amplitude: 1.0  # Will be overridden by sweep
+    forcing_shells: [0, 1]
+
+time:
+  t0: 0.0
+  t1: 50.0  # Shorter for sweep
+  dt: 0.0001
+  save_stride: 500
+
+perturbation:
+  enabled: true
+  t_inject: 25.0
+  kind: additive_noise
+  amplitude: 0.01
+  target: relative
+
+metrics:
+  compute: [recoverability, energy, flux, coherence]
+  norms: [L2]
+  tolerances:
+    recovery: 0.1
+
+sweep:
+  enabled: true
+  grid:
+    nu: [1.0e-8, 5.0e-8, 1.0e-7, 5.0e-7, 1.0e-6]
+    forcing_amplitude: [0.5, 1.0, 2.0, 4.0]
+  repeats: 3  # 3 seeds per grid point
